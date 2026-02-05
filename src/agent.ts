@@ -18,6 +18,7 @@ const agent = createReactAgent({
   llm: model,
   tools: [toolInstance],
   checkpointSaver: checkpointer,
+  stateModifier: "You are a helpful assistant.",
 });
 
 export default agent;
