@@ -6,6 +6,7 @@
     <title>Agent</title>
 </head>
 <body>
+    <div class="chat-container">
     <div class="title-div">
         <h2  class="title-text">AGENT</h2>
     </div>
@@ -40,7 +41,7 @@
                 });
 
                 const agentMessage = result.messages[result.messages.length - 1].content;
-                chatDiv.innerHTML += `<div class="msg agent"><b>agent:</b> ${agentMessage}</div>`;
+                chatDiv.innerHTML += `<div class="msg agent"><b>Agent:</b> ${agentMessage}</div>`;
                 chatDiv.scrollTop = chatDiv.scrollHeight;
             } catch (error) {
                 console.error("error", error);
@@ -55,5 +56,6 @@
             }
         });
     </script>
+ </div>
 </body>
 </html>
