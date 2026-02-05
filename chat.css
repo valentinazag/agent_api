@@ -1,0 +1,58 @@
+body {
+  font-family: sans-serif;
+  max-width: 600px;
+  margin: 20px auto;
+  background: rgba(255, 243, 79, 0.632);
+}
+
+.title-div {
+  background-color: rgb(255, 255, 255);
+  border-radius: 4px;
+  margin-bottom: 1%;
+  border: 1px solid #000000;
+}
+
+.title-text {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  text-align: center;
+  color: rgb(24, 24, 24);
+}
+
+#chat {
+  background: white;
+  height: 400px;
+  overflow-y: auto;
+  border: 1px solid #000000;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+.msg {
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 5px;
+}
+.user {
+  background: rgba(255, 128, 253, 0.427);
+  text-align: right;
+  box-shadow: 10px 10px 15px rgba(46, 19, 70, 0.3);
+}
+.agent {
+  background: rgba(43, 255, 68, 0.559);
+  box-shadow: 10px 10px 15px rgba(28, 165, 26, 0.3);
+}
+input {
+  border: 1px solid #000000;
+  width: 80%;
+  padding: 10px;
+  border-radius: 4px;
+}
+button {
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 93px;
+}

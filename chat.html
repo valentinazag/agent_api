@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link href="chat.css" rel="stylesheet">
+    <title>Agent</title>
+</head>
+<body>
+    <div class="title-div">
+        <h2  class="title-text">AGENT</h2>
+    </div>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Chat with agent">
+    <button id="sendButton">Send</button>
+
+    <script type="module">
+        import { Client } from "https://esm.sh/@langchain/langgraph-sdk";
+
+        const client = new Client({ apiUrl: "http://localhost:2024" });
+        const chatDiv = document.getElementById('chat');
+        const sendButton = document.getElementById('sendButton')
+        let currentThread = null;
+        
+        const chatWithAgent = async () => {
+            const input = document.getElementById('userInput');
+            const text = input.value;
+
+            if (!text) return;
+            chatDiv.innerHTML += `<div class="msg user"><b>You:</b> ${text}</div>`;
+            input.value = '';
+
+            try {
+                if(!currentThread){
+                      const thread = await client.threads.create();
+                      currentThread = thread.thread_id;
+                }
+                
+                const result = await client.runs.wait(currentThread, "default", {
+                    input: { messages: [{ role: "user", content: text }] }
+                });
+
+                const agentMessage = result.messages[result.messages.length - 1].content;
+                chatDiv.innerHTML += `<div class="msg agent"><b>agent:</b> ${agentMessage}</div>`;
+                chatDiv.scrollTop = chatDiv.scrollHeight;
+            } catch (error) {
+                console.error("error", error);
+                chatDiv.innerHTML += `<div class="msg" style="color:red">error: failt to connect to the server</div>`;
+            }
+        }
+
+        sendButton.addEventListener('click', chatWithAgent);
+         userInput.addEventListener('keypress', (enter) => {
+            if (enter.key === 'Enter') {
+                chatWithAgent();
+            }
+        });
+    </script>
+</body>
+</html>
